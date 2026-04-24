@@ -1,0 +1,131 @@
+.instrument-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    /* Increased from 16px to separate fields more */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Increased from 6px */
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    /* Slate 500 */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modern-input {
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    /* Very light slate */
+    font-size: 0.95rem;
+    color: #334155;
+    transition: all 0.2s;
+    outline: none;
+    font-family: inherit;
+}
+
+.modern-input:focus {
+    border-color: #3b82f6;
+    /* Blue 500 */
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modern-input:disabled {
+    background-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.form-actions-footer {
+    display: flex;
+    justify-content: space-between;
+    /* Push delete to left, others to right */
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.footer-right {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-delete {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: none;
+}
+
+.btn-delete:hover {
+    background-color: #fecaca;
+    color: #dc2626;
+}
+
+.btn-cancel,
+.btn-submit {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.btn-cancel {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    color: #64748b;
+}
+
+.btn-cancel:hover {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btn-submit {
+    background-color: #3b82f6;
+    /* Blue 500 */
+    border: none;
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4);
+}
+
+.btn-submit:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.5);
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

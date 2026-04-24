@@ -1,0 +1,245 @@
+.history-section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px;
+    /* Reduced from 20px */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-top: 0;
+    text-align: left;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Print Only Elements */
+.print-only {
+    display: none;
+}
+
+.history-section h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    margin-bottom: 4px;
+    font-size: 1.2rem;
+}
+
+.instrument-info {
+    font-size: 1rem;
+    color: #555;
+    margin: 0;
+}
+
+@media print {
+    .print-only {
+        display: block;
+    }
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    /* Reduced */
+    padding-bottom: 8px;
+    /* Reduced */
+    border-bottom: 1px solid #f0f2f5;
+}
+
+/* ... existing icon-btn styles ... */
+
+.history-table th,
+.history-table td {
+    padding: 8px 12px;
+    /* Reduced padding */
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.history-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    padding: 8px 12px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    gap: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.icon-btn.export {
+    background-color: #f0fdf4;
+    color: #166534;
+}
+
+.icon-btn.export:hover {
+    background-color: #dcfce7;
+    transform: translateY(-1px);
+}
+
+.icon-btn.print {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.icon-btn.print:hover {
+    background-color: #dbeafe;
+    transform: translateY(-1px);
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 0.5cm;
+    }
+
+    /* Hide everything by default */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only the history section and its children */
+    .history-section,
+    .history-section * {
+        visibility: visible;
+    }
+
+    /* Position the section to fill the page, hiding other layout context */
+    .history-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: white;
+        box-shadow: none;
+        height: auto;
+        z-index: 9999;
+    }
+
+    /* Hide specific dashboard elements that might bleed through */
+    .app-header,
+    .header-actions,
+    .history-actions,
+    .dashboard-row.top-section,
+    .measurement-form-container,
+    .measurement-form,
+    .split-pane:first-child,
+    /* Hide form pane */
+    .selector-section,
+    .details-section,
+    .sidebar {
+        display: none !important;
+    }
+
+    /* Optimize Table for Print to prevent cutoff */
+    .history-table {
+        width: 100% !important;
+        border: 1px solid #000;
+        border-collapse: collapse;
+        font-size: 10px;
+        /* Smaller font */
+        table-layout: auto;
+    }
+
+    .history-table th,
+    .history-table td {
+        border: 1px solid #000;
+        padding: 4px;
+        color: black;
+        white-space: normal;
+        /* Allow text wrapping */
+        word-wrap: break-word;
+        /* Prevent overflow */
+    }
+
+    .status-pill {
+        border: 1px solid #000;
+        /* Add border for contrast */
+        padding: 2px 4px;
+    }
+
+    .table-responsive {
+        overflow: visible !important;
+        display: block;
+        width: 100%;
+    }
+}
+
+.table-responsive {
+    overflow-x: auto;
+    overflow-y: auto;
+    /* Enable vertical scroll */
+    flex: 1;
+    min-height: 0;
+    /* Critical for flex scroll */
+    max-height: 350px;
+    /* Explicit constraint to force scroll */
+    border-bottom: 1px solid #eee;
+    /* Visual bounds */
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+    padding: 8px 12px;
+    /* Reduced padding */
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.history-table th {
+    background-color: #f8f9fa;
+    color: #555;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.history-table td {
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.history-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.status-pill {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-pill.aprobado {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-pill.rechazado {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.status-pill.pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}

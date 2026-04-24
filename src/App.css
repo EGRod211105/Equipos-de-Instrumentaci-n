@@ -1,0 +1,223 @@
+#root {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    /* Slate 50 */
+    color: #334155;
+    /* Slate 700 */
+}
+
+.app-header {
+    background-color: white;
+    color: #1e293b;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #f1f5f9;
+    z-index: 100;
+    /* Increased z-index */
+    position: sticky;
+    /* Make it sticky */
+    top: 0;
+    /* Stick to top */
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-logo {
+    height: 32px;
+    /* Slightly smaller for cleaner look */
+    width: auto;
+}
+
+.app-header h1 {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #0f172a;
+    /* Slate 900 */
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.user-info span {
+    font-weight: 500;
+    color: #64748b;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn,
+.logout-btn {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+.nav-btn.active {
+    background-color: #eff6ff;
+    color: #3b82f6;
+}
+
+.logout-btn {
+    margin-left: 8px;
+    color: #ef4444;
+    /* Red 500 */
+}
+
+.logout-btn:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+/* Dropdown Styles */
+.nav-dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 110%;
+    /* Slightly offset */
+    background-color: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    padding: 8px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 160px;
+}
+
+.nav-dropdown-menu button {
+    text-align: left;
+    width: 100%;
+    justify-content: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-grid {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dashboard-row {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: stretch;
+    /* Ensure symmetric height */
+}
+
+.dashboard-row.full-width>* {
+    flex: 1;
+    width: 100%;
+}
+
+.dashboard-row.split-view {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Stack vertically */
+    gap: 24px;
+    align-items: start;
+    /* Align to top */
+}
+
+.split-pane {
+    display: flex;
+    flex-direction: column;
+}
+
+.split-pane>.card,
+.split-pane>.history-section {
+    height: 100%;
+    /* Fill the pane */
+    box-sizing: border-box;
+}
+
+/* Flex ratios for the new side-by-side layout */
+.selector-section {
+    flex: 1;
+    /* Make it equal flex to start */
+    min-width: 400px;
+    /* Ensure it has good presence */
+    max-width: 500px;
+    /* Limit so it doesn't dwarf details */
+}
+
+.details-section {
+    flex: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+
+    .dashboard-row,
+    .dashboard-row.split-view {
+        flex-direction: column;
+        display: flex;
+    }
+
+    .selector-section {
+        flex: auto;
+        width: 100%;
+    }
+
+    .app-header {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+}

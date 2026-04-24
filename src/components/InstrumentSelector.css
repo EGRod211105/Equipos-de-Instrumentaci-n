@@ -1,0 +1,164 @@
+.selector-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+}
+
+.selector-card {
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; Removed to allow header flow */
+    height: 100%;
+    /* Fill wrapper */
+}
+
+/* Match Header Style from shared/details */
+.selector-card h3 {
+    margin-top: 0;
+    color: #334155;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: left;
+    width: 100%;
+}
+
+.selector-content {
+    display: flex;
+    flex-direction: column;
+    /* Stack vertically */
+    gap: 16px;
+    width: 100%;
+}
+
+.selector-content .input-group {
+    width: 100%;
+}
+
+.input-group {
+    flex: 1;
+    /* Select takes available space */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Remove old label styles since label is removed from JSX */
+.instrument-select.full-width {
+    width: 100%;
+    height: 44px;
+    /* Match button height */
+    box-sizing: border-box;
+    font-size: 1rem;
+    padding: 0 12px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    width: 100%;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* Space between icon and text */
+    min-width: 120px;
+    /* Make them wider */
+    height: 48px;
+    padding: 0 20px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.edit-btn {
+    background-color: #64748b !important;
+    /* Ensure color applies */
+    color: white;
+}
+
+.add-btn {
+    background-color: #3b82f6 !important;
+    /* Ensure color applies */
+    color: white;
+}
+
+.edit-btn:hover:not(:disabled) {
+    background-color: #475569 !important;
+}
+
+.add-btn:hover {
+    background-color: #2563eb !important;
+}
+
+.edit-btn:disabled {
+    background-color: #e2e8f0 !important;
+    cursor: not-allowed;
+    color: #94a3b8;
+}
+
+.btn-text {
+    display: inline-block;
+    /* Show text */
+}
+
+.icon {
+    font-size: 1.2rem;
+    /* Restore normal icon size */
+    line-height: 1;
+}
+
+/* Expiration Alert Styles */
+.expiration-alert {
+    padding: 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.expiration-alert.warning {
+    background-color: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #991b1b;
+    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.1);
+    animation: pulse 2s infinite;
+}
+
+.expiration-alert.success {
+    background-color: #f0fdf4;
+    border: 1px solid #dcfce7;
+    color: #166534;
+    box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.1);
+}
+
+.alert-icon {
+    font-size: 1.2rem;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

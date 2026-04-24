@@ -1,0 +1,131 @@
+/* Measurement Form Styles */
+.measurement-form-container .form-header h3 {
+    margin-top: 0;
+    color: #334155;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.measurement-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    /* Increased back to 24px */
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    /* Increased to prevent visual overlapping */
+    align-items: end;
+    /* Align items to bottom to match input baselines if labels vary */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Increased for better label-input separation */
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    /* Added spacing between label and input */
+}
+
+.form-input {
+    padding: 12px 14px;
+    /* More padding for 'wider' feel */
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    font-size: 0.95rem;
+    color: #334155;
+    transition: all 0.2s;
+    outline: none;
+    font-family: inherit;
+    width: 100%;
+    /* Full width */
+    box-sizing: border-box;
+    /* Ensure padding doesn't overflow */
+    min-height: 45px;
+    /* Ensure visual consistency */
+}
+
+select.form-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3F%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+    /* Space for arrow */
+    cursor: pointer;
+}
+
+.form-input:focus {
+    border-color: #3b82f6;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    /* Reduced padding */
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 10px;
+    /* Reduced margin */
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.save-icon {
+    font-size: 1.1rem;
+}
+
+/* Button Group Styles */
+/* Button Group Styles Removed */
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
